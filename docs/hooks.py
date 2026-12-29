@@ -9,8 +9,15 @@ The notebooks themselves are not changed.
 import gzip
 import hashlib
 import html
+import os
 import re
+from importlib.util import find_spec
 from pathlib import Path
+
+# Vercel installs packages into a folder where Jupyter does not look for its templates
+_templates = Path(find_spec("nbconvert").origin).parents[1] / "share" / "jupyter"
+if _templates.is_dir():
+    os.environ.setdefault("JUPYTER_PATH", str(_templates))
 
 LIMIT = 200_000  # characters; anything smaller stays in the page
 

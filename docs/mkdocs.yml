@@ -76,7 +76,8 @@ plugins:
     - git-revision-date
     - git-revision-date-localized:
           enable_creation_date: true
-          type: timeago
+          # "timeago" adds a script that can stop the notebook charts from loading
+          type: date
     # - pdf-export
     - mkdocs-jupyter:
           include_source: true
