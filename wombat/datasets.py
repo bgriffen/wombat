@@ -110,7 +110,7 @@ class Datasets:
                 fname_primary = "catchments_primary.shp"
                 fname_secondary = "catchments_secondary.shp"
             elif city == "Melbourne":
-                fname_secondary = "Standalone_seniorsec_2022.geojson "
+                fname_secondary = "Standalone_seniorsec_2022.geojson"
                 fname_primary = "Standalone_juniorsec_2022.geojson"
         
             if fname_primary is not None:

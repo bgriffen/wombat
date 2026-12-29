@@ -53,7 +53,7 @@ class Schools(Datasets):
 
     #def load(self, incl_timeseries=False):
         if incl_timeseries:
-            self.df_schools_history = pd.read_excel(self.fname_profiles_all, sheet_name="SchoolProfile 2008-2021")
+            self.df_schools_history = pd.read_excel(self.school_acara_all_filename, sheet_name="SchoolProfile 2008-2021")
 
         school_cols = [
                 # "Calendar Year",
@@ -152,7 +152,7 @@ class Schools(Datasets):
         self.df_primary = self.df[mprimary]
         msecondary = self.df['School Type'] == "Secondary"
         self.df_secondary = self.df[msecondary]
-        mspecial = self.df['School Type'] == "Primary"
+        mspecial = self.df['School Type'] == "Special"
         self.df_special = self.df[mspecial]
         mcombined = self.df['School Type'] == "Combined"
         self.df_combined = self.df[mcombined]
