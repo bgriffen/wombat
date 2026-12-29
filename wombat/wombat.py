@@ -22,6 +22,8 @@ from wombat.datasets import City
 import geopandas as gpd
 import leafmap.foliumap as leafmap
 
+BOUNDARY_LAYER = '[ SA3 Boundary ]'
+
 def new_map(center,zoom=10):
     mymap = leafmap.Map() #location=center,zoom_start=zoom)
     #mymap.add_basemap("CartoDB.VoyagerNoLabels", shown=False)
@@ -98,19 +100,18 @@ class Wombat(leafmap.Map):
     def remove_polygon_boundary(self) -> None:
         """Removes polygon boundary from map object.
         """        
-        polygon_exists = False
-        for i in self.layers:
-            if isinstance(i, ipyleaflet.leaflet.GeoData):
-                polygon_exists = True
-        if polygon_exists:
-            self.remove_layer(self.layers[len(self.layers)-1])
+        names = [key for key, layer in self._children.items()
+                 if str(getattr(layer, 'layer_name', '')).startswith(BOUNDARY_LAYER)]
+        for name in names:
+            del self._children[name]
+        if names:
             print('Polygon bounding layer removed.')
         else:
             print('No polygon layer found on map.')
 
     def show_boundary(self):
         #self.Map = new_map([self.City.lat,self.City.lon],zoom=self.zoom)
-        self.add_gdf(self.Boundary.gdf.copy(),layer_name='[ SA3 Boundary ] %s'%self.City.name)
+        self.add_gdf(self.gdf.copy(),layer_name='%s %s'%(BOUNDARY_LAYER,self.City.name))
     
     def show_schools(self,secondary_catchment=True,
                           primary_catchment=True,

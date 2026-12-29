@@ -4,6 +4,7 @@ import pandas as pd
 from pyproj import Transformer
 import matplotlib.pyplot as plt
 import numpy as np
+from bresenham import bresenham
 import matplotlib.ticker as mticker
 from rasterio.transform import from_origin
 import os
@@ -329,15 +330,17 @@ def visibility_map_source(elevation_grid, point):
     x,y,h = point
     x = int(x)
     y = int(y)
-    visible = np.zeros_like(elevation_grid, dtype=bool)
+    visible = np.ones_like(elevation_grid, dtype=bool)
     nrows, ncols = elevation_grid.shape
     for i in np.arange(nrows):
         for j in np.arange(ncols):
             line = list(bresenham(x, y, i, j))
-            # check if there is a point taller than our target on the line of sight
-            for xi, yi in line:
-                if not (h >= elevation_grid[xi, yi]).any():
-                    visible[i,j] = True
+            # hidden if a point in between is taller than both the target and the spot itself
+            limit = max(h, elevation_grid[i, j])
+            for xi, yi in line[1:-1]:
+                if elevation_grid[xi, yi] > limit:
+                    visible[i, j] = False
+                    break
     return visible
 
 import subprocess

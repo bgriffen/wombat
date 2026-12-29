@@ -157,7 +157,8 @@ class Schools(Datasets):
         mcombined = self.df['School Type'] == "Combined"
         self.df_combined = self.df[mcombined]
         
-    def get_schools_within_latlon_radius(self, radius=20000):
+    def get_schools_within_latlon_radius(self, radius=20):
+        """Schools within `radius` kilometres of the city centre."""
         lat = self.City.lat
         lon = self.City.lon
         rs = calcs.distance(self.df["Latitude"].to_numpy(), self.df["Longitude"].to_numpy(), lat, lon)
@@ -176,21 +177,21 @@ class Schools(Datasets):
             "Latitude",
         ]
 
-        schools_public = self.df_public.copy()
-        schools_private = self.df_private.copy()
+        schools_public = self.df_public_schools.copy()
+        schools_private = self.df_private_schools.copy()
 
-        schools_public["Distance"] = distance(
+        schools_public["Distance"] = calcs.distance(
             lat,
             longt,
-            self.df_public["Latitude"].values,
-            self.df_public["Longitude"].values,
+            self.df_public_schools["Latitude"].values,
+            self.df_public_schools["Longitude"].values,
         )
 
-        schools_private["Distance"] = distance(
+        schools_private["Distance"] = calcs.distance(
             lat,
             longt,
-            self.df_private["Latitude"].values,
-            self.df_private["Longitude"].values,
+            self.df_private_schools["Latitude"].values,
+            self.df_private_schools["Longitude"].values,
         )
 
         schools_public = schools_public.sort_values("Distance")[want_cols].head(closestN)

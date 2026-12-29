@@ -10,6 +10,7 @@ setup(
     python_requires=">=3.10",
     # GDAL is also needed, with its system library: see README.md
     install_requires=[
+        "bresenham",
         "fiona",
         "folium",
         "geopandas",

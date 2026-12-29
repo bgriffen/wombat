@@ -785,7 +785,7 @@ class Boundary(Datasets):
         list_nodes = list(self.graph.G.nodes(data=True))
         node_ids = [n[0] for n in list_nodes]
         node_meta = [n[1] for n in list_nodes]
-        df = gpd.GeoDataFrame(node_meta,index=node_ids,crs='EPSG:4326')
+        gdf = gpd.GeoDataFrame(node_meta,index=node_ids,crs='EPSG:4326')
         if column_name is not None and filter_value is not None:
             gdf = gdf[gdf[column_name] == filter_value]
         return gdf
