@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/elevation", "destination": "/Elevation/", "permanent": true },
+    { "source": "/elevation/", "destination": "/Elevation/", "permanent": true },
+    { "source": "/building", "destination": "/Buildings/", "permanent": true },
+    { "source": "/boundary", "destination": "/Boundaries/", "permanent": true }
+  ]
+}

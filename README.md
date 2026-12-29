@@ -1,6 +1,5 @@
 ![My Logo](wombat.png)
 
-[![Build Status](https://travis-ci.com/bgriffen/wombat.svg?branch=master)](https://travis-ci.com/bgriffen/wombat)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Wombat is a Python toolkit designed help answer geospatial related questions about Australian cities & regions. A simple to use set of functionalities enable the querying of of a large number of open-source datasets *simultaneously*. These datasets range from aerial imagery, building morphology, census information (e.g. demographics), points of interest, elevation, flooding, education, property sale history and transport networks. The goal of wombat is to make it a good means to an ends, such that data products can be easily fed into other downstream geospatial analyses and visualisations.
@@ -24,10 +23,10 @@ Wombat is a Python toolkit designed help answer geospatial related questions abo
 - [x] Interactive visualisations using [leafmap](https://leafmap.org/) (ipyleaflet, folium backends)
 - [x] Powered by Python with direct access to [GeoPandas](https://geopandas.org/en/stable/) dataframes for your custom analyses.
 - [x] Standardized post-processed datasets for local and rapid processing, including
-    * [x] Combined [OSM + Microsoft building footprints](/building), including LiDAR height data
+    * [x] Combined [OSM + Microsoft building footprints](https://wombat.grifflabs.dev/Buildings/), including LiDAR height data
     * [x] Historical property sale history for major cities (1M+ properties)
     * [x] Points of interest combining OSM + Overture datasets
-    * [x] Instant [30m resolution Digital Elevation Models](/elevation) (+viewsheds)
+    * [x] Instant [30m resolution Digital Elevation Models](https://wombat.grifflabs.dev/Elevation/) (+viewsheds)
     * [x] [ACARA](https://www.acara.edu.au/) school performance metrics and overlays
     * [x] Socioeconomic ([SEIFA](https://www.abs.gov.au/websitedbs/censushome.nsf/home/seifa)) indices for different regions
     * [x] [Pandana](https://github.com/UDST/pandana)+[UrbanAccess](https://udst.github.io/urbanaccess/index.html) transportation network analytics
@@ -60,30 +59,29 @@ Wombat is a Python toolkit designed help answer geospatial related questions abo
 
 ## 💻 Installation
 
-Install `wombat` via pip:
-
-```bash
-pip install wombat-python (coming soon)
-```
-
-Or clone the repository and install manually:
+`wombat` is not on PyPI yet. (`pip install wombat` installs an unrelated wind farm package.) It needs [GDAL](https://gdal.org/), which is easiest to install with conda:
 
 ```bash
 git clone https://github.com/bgriffen/wombat.git
 cd wombat
-python setup.py install
+conda create -n wombat -c conda-forge python=3.12 gdal pip
+conda activate wombat
+pip install .
 ```
+
+**The datasets are not included.** `wombat` reads them from a local folder, and there is no download for the complete set yet. The sources are listed under [Datasets](#datasets), and the file names that `wombat` expects are in [`wombat/datasets.py`](wombat/datasets.py).
 
 ## 🎹 Usage
 
 Here's a quick example to get you started:
 
 ```python
+import os
 import wombat
 
 # initialise
 w = wombat.Wombat(dataset_path=os.environ['WOMBAT_DATASET_PATH'])
-w.set_city("Brisbane")
+w.set_area_as_city("Brisbane")
 # more coming soon...
 ```
 

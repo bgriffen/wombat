@@ -3,6 +3,7 @@
 #from folium import Rectangle
 from shapely.ops import transform
 import wombat.helper as helper
+import folium
 import geopandas as gpd
 import os
 import shapely

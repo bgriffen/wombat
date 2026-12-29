@@ -341,6 +341,7 @@ def visibility_map_source(elevation_grid, point):
     return visible
 
 import subprocess
+import sys
 
 def run_gdal_viewshed(x_index, y_index, a_nodata='-9999', f_format='GTiff', oz_value='0.01', tz_value='0,01', md_value='100', 
                       cc_value='0', mode='NORMAL', input_file='input.tif', output_file='output.tif'):

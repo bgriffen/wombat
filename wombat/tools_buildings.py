@@ -6,6 +6,7 @@ import pandas as pd
 import shapely
 import wombat.helper as helper
 import mercantile
+from tqdm import tqdm
 from geopandas.tools import sjoin
 import os
 

@@ -4,7 +4,6 @@ title: ""
 
 ![Wombat logo](/assets/wombat.png)
 
-[![Build Status](https://travis-ci.com/bgriffen/wombat.svg?branch=master)](https://travis-ci.com/bgriffen/wombat)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 !!! info
@@ -23,10 +22,10 @@ Lastly, this builds on the shoulders of many other works[^1][^2][^3][^4][^5] - t
 - [x] Powered by Python with direct access to [GeoPandas](https://geopandas.org/en/stable/) dataframes for your custom analyses.
 - [x] Standardized post-processed datasets for local and rapid processing, including
     * [x] [NetworkX](https://networkx.org/) graph handling of Statistical Areas.
-    * [x] Combined [OSM + Microsoft building footprints](/building), including LiDAR height data
+    * [x] Combined [OSM + Microsoft building footprints](/Buildings/), including LiDAR height data
     * [ ] Historical property sale history for major cities (1M+ properties) (coming soon)
     * [x] Points of interest combining OSM + Overture datasets
-    * [x] Instant [30m resolution Digital Elevation Models](/elevation) (+viewsheds)
+    * [x] Instant [30m resolution Digital Elevation Models](/Elevation/) (+viewsheds)
     * [x] [ACARA](https://www.acara.edu.au/) school performance metrics and overlays
     * [x] Socioeconomic ([SEIFA](https://www.abs.gov.au/websitedbs/censushome.nsf/home/seifa)) indices for different regions
     * [x] [Pandana](https://github.com/UDST/pandana)+[UrbanAccess](https://udst.github.io/urbanaccess/index.html) transportation network analytics

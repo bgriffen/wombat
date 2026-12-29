@@ -40,6 +40,18 @@ theme:
 exclude_docs: |
     exclude/
     notebooks/
+    # an early draft of the Elevation notebook, and a scratch notebook
+    /elevation.md
+    /test.ipynb
+
+hooks:
+    - hooks.py
+
+extra_css:
+    - assets/maps.css
+
+extra_javascript:
+    - assets/maps.js
 
 nav:
     - Home: index.md
@@ -84,8 +96,8 @@ markdown_extensions:
     - abbr
     - attr_list
     - pymdownx.emoji:
-        emoji_index: !!python/name:materialx.emoji.twemoji
-        emoji_generator: !!python/name:materialx.emoji.to_svg
+        emoji_index: !!python/name:material.extensions.emoji.twemoji
+        emoji_generator: !!python/name:material.extensions.emoji.to_svg
     #- fontawesome_markdown
     - def_list
     - pymdownx.tasklist:
@@ -109,6 +121,4 @@ extra:
     - icon: fontawesome/brands/twitter
       link: https://twitter.com/brendangriffen
       name: Twitter
-    - icon: fontawesome/brands/discord
-      link: https://discord.gg/pmM5V2S6
-      name: Discord
+
